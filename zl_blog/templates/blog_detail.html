@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>知了博客</title>
+    <link rel="stylesheet" href="{% static '/a/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="{% static 'a/bootstrap.min.js' %}"></script>
+</head>
+<body>
+<header class="p-3 text-bg-light border-bottom border-bottom mb-3">
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+            <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+                <svg class="bi me-2" width="40" height="32" role="img" aria-label="Bootstrap" _mstaria-label="138918"
+                     _mstHash="27">
+                    <use xlink:href="#bootstrap"></use>
+                </svg>
+            </a>
+            <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+                <li><a href="/" class="nav-link px-2 text-secondary" _msttexthash="2136498" _msthash="166">首页</a></li>
+                <li><a href="/blog/pub" class="nav-link px-2 text-secondary" _msttexthash="5209451" _msthash="167">发布博客</a>
+                </li>
+            </ul>
+            <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search"  method="get" action="/blog/search">
+                <input type="search" class="form-control " name="key" placeholder="搜索..." aria-label="Search"
+                       _mstplaceholder="99723" _mstaria-label="74607">
+            </form>
+            {% if user.is_authenticated %}
+                <div class="dropdown text-end">
+                    <a href="#" class="d-block link-body-emphasis text-decoration-none dropdown-toggle"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="/static/img/刘世雨.JPG" alt="mdo" width="32" height="32" class="rounded-circle">
+                    </a>
+                    <ul class="dropdown-menu text-small" style="">
+                        <li><a class="dropdown-item" href="/auth/logout">退出登录</a></li>
+                    </ul>
+                </div>
+            {% else %}
+                <div class="text-end">
+                    <a href="/auth/login" type="button" class="btn btn-outline-primary me-2" _msttexthash="5298241"
+                       _msthash="171">登录
+                    </a>
+                    <a href="/auth/register" type="button" class="btn btn-primary" _msttexthash="4708184"
+                       _msthash="172">注册
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</header>
+<main class="container bg-white p-3 rounded">
+    <h1>{{ blog.title }}</h1>
+    <hr>
+    <div>
+        <img src="/static/img/刘世雨.JPG" width="20">
+        <span class="ms-2">{{ blog.auther.username }}</span>
+        <span class="ms-2">于</span>
+        <span class="ms-2">{{ blog.pub_time|date:'Y年m月d日 h时i分s秒' }}</span>发布
+        <hr>
+        <div class="py-2">
+            {{ blog.content|safe }}
+        </div>
+        <hr>
+        <div class="mt-2">
+            <h3>评论({{ blog.comments.all|length }})</h3>
+            <form action="/blog/comment" method="POST">
+            {% csrf_token %}
+                <input type="hidden" name="blog_id" value="{{ blog.id }}">
+                <div class="mt-2">
+                    <input type="text" class="form-control" name="comment" placeholder="请输入评论">
+                </div>
+                <div class="text-end mt-2">
+                    <button type="submit" class="btn btn-primary">评论</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="mt-2">
+        <ul class="list-group list-group-flush">
+            {% for i in blog.comments.all %}
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between text-body-secondary">
+                        <div class="user-info">
+                            <img src="/static/img/刘世雨.JPG" class="rounded-circle" width="25" alt="">
+                                <span class="ms-2">{{ i.auther.username }}</span>
+                        </div>
+                        <div class="creat-time">{{ i.pub_time|date:'Y年m月d日 h时i分s秒' }}</div>
+                    </div>
+                    <div class="mt-2">{{ i.content }}</div>
+                </li>
+            {% endfor %}
+
+        </ul>
+    </div>
+</main>
+</body>
+</html>

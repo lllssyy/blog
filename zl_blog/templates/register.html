@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>知了博客</title>
+    <link rel="stylesheet" href="{% static '/a/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="{% static 'a/bootstrap.min.js' %}"></script>
+    <script src="/static/register.js"></script>
+</head>
+<body>
+<header class="p-3 text-bg-light border-bottom border-bottom mb-3">
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+            <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+                <svg class="bi me-2" width="40" height="32" role="img" aria-label="Bootstrap" _mstaria-label="138918"
+                     _mstHash="27">
+                    <use xlink:href="#bootstrap"></use>
+                </svg>
+            </a>
+            <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+                <li><a href="/" class="nav-link px-2 text-secondary" _msttexthash="2136498" _msthash="166">首页</a></li>
+                <li><a href="/blog/pub" class="nav-link px-2 text-secondary" _msttexthash="5209451" _msthash="167">发布博客</a>
+                </li>
+            </ul>
+            <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search"  method="get" action="/blog/search">
+                <input type="search" class="form-control " name="key" placeholder="搜索..." aria-label="Search"
+                       _mstplaceholder="99723" _mstaria-label="74607">
+            </form>
+            {% if user.is_authenticated %}
+                <div class="dropdown text-end">
+                    <a href="#" class="d-block link-body-emphasis text-decoration-none dropdown-toggle"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="/static/img/刘世雨.JPG" alt="mdo" width="32" height="32" class="rounded-circle">
+                    </a>
+                    <ul class="dropdown-menu text-small" style="">
+                        <li><a class="dropdown-item" href="/auth/logout">退出登录</a></li>
+                    </ul>
+                </div>
+            {% else %}
+                <div class="text-end">
+                    <a href="/auth/login" type="button" class="btn btn-outline-primary me-2" _msttexthash="5298241"
+                       _msthash="171">登录
+                    </a>
+                    <a href="/auth/register" type="button" class="btn btn-primary" _msttexthash="4708184"
+                       _msthash="172">注册
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</header>
+<main class="container bg-white p-3 rounded">
+    <div style="max-width: 330px" class="m-auto">
+        <h1>请注册</h1>
+        <form action="" method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label>用户名</label>
+                    <input type="text" name="username" class="form-control" placeholder="用户名">
+            </div>
+            <div class="mb-3">
+                <label>邮箱</label>
+                <input type="email" name="email" class="form-control" placeholder="请输入邮箱">
+            </div>
+            <div class="input-group mb-3">
+                    <input type="text" name="captcha" class="form-control" placeholder="验证码" aria-describedby="button-addon2">
+                    <button class="btn btn-outline-secondary"type="button" id="captcha-btn">获取验证码</button>
+            </div>
+            <div class="mb-3">
+                <label>密码</label>
+                    <input type="password" name="password" class="form-control" placeholder="请输入密码">
+            </div>
+{#            <div class="mb-3">#}
+{#                <label>确认密码</label>#}
+{#                    <input type="password" name="password2" class="form-control" placeholder="请再次输入密码">#}
+{#            </div>#}
+            <div class="mb-3 ">
+                <button class="btn btn-primary w-100">注册</button>
+            </div>
+        </form>
+    </div>
+
+</main>
+</body>
+</html>
